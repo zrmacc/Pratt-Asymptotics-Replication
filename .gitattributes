@@ -1,0 +1,3 @@
+inputs/** -text
+inputs/frozen/figureS1/mc_summary.csv whitespace=cr-at-eol
+lib/PrattIndex/** -text -whitespace

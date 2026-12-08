@@ -1,0 +1,13 @@
+/work/
+/output/
+/.r-library/
+/inputs/FEV.csv
+/inputs/frozen/
+/inputs/*-reference-rows.tex
+.DS_Store
+.Rhistory
+.RData
+Rplots.pdf
+*.o
+*.so
+*.dll
