@@ -5,7 +5,7 @@ AnalyzeDensities <- function(source_dir, output_dir, reps = 100000L) {
   source_files <- sort(list.files(source_dir, pattern = "[.]parquet$",
                                   recursive = TRUE, full.names = TRUE))
   if (length(source_files) != 4L) {
-    stop("Run figureS3/analyze.R in this workspace first.", call. = FALSE)
+    stop("Run figureS2/analyze.R in this workspace first.", call. = FALSE)
   }
   if (file.exists(output_dir)) {
     stop("Choose a workspace without an existing figure5 analysis.", call. = FALSE)

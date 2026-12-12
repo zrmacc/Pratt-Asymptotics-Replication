@@ -1,4 +1,4 @@
-# Regular-null simulations for Figure S3 and saddlepoint utilities.
+# Regular-null simulations for Figure S2 and saddlepoint utilities.
 
 F3V4_CAMPAIGN <- "figure3_saddlepoint_focused_v4"
 F3V4_SCHEMA_VERSION <- "4.0.0"
@@ -314,7 +314,7 @@ F3v4PopulationSpec <- function(c0, beta_a, beta_b, n) {
   return(out)
 }
 
-#' The three regular-null settings used in Figure S3.
+#' The three regular-null settings used in Figure S2.
 #'
 #' @return Data frame.
 F3v4Cells <- function() {

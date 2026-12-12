@@ -337,7 +337,7 @@ F3v8PanelA <- function(calibration) {
     ) +
     ggplot2::scale_y_log10() +
     F3v4MethodScales(labels = F3V8_METHOD_LABELS) +
-    ggplot2::coord_cartesian(xlim = c(0.001, 0.10), ylim = c(0.001, 0.10)) +
+    ggplot2::coord_cartesian(xlim = c(0.001, 0.10), ylim = c(0.0004, 0.12)) +
     ggplot2::labs(
       x = "Nominal significance level",
       y = "Empirical rejection probability"

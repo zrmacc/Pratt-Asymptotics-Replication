@@ -1,4 +1,4 @@
-# Standardize the Gaussian-reference replicates for Figure S3.
+# Standardize the Gaussian-reference replicates for Figure S2.
 
 GR_CAMPAIGN <- "gaussian_reference_joint_v2"
 GR_SCHEMA_VERSION <- "2.0.0"

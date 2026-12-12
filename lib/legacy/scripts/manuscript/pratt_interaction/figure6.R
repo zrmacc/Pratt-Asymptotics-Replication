@@ -1,4 +1,4 @@
-# Figure S2. Noncentrality parameter differences under local alternatives.
+# Figure 7. Paired differences in Wald statistics under local alternatives.
 
 args_all <- commandArgs(trailingOnly = FALSE)
 file_arg <- args_all[grep("^--file=", args_all)]
@@ -27,7 +27,7 @@ if (identical(args$mode, "simulate")) {
     !identical(as.integer(args$batch_size), 200L) ||
     !identical(as.integer(args$seed), 2026092102L)) {
     PiStop(
-      "Production Figure 6 must use --target-reps 10000 --batch-size 200 --seed 2026092102."
+      "Production Figure 7 must use --target-reps 10000 --batch-size 200 --seed 2026092102."
     )
   }
   F2RunShard(args, paths, smoke = FALSE)

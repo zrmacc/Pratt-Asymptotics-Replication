@@ -1,4 +1,4 @@
-# Summarize the Gaussian-reference simulations and plot Figure S3.
+# Summarize the Gaussian-reference simulations and plot Figure S2.
 
 #' Inventory checksum over verified batches.
 #'
@@ -144,7 +144,7 @@ GrAssignFacets <- function(df) {
   cells <- GrCells()
   idx <- match(as.character(df$design_id), cells$design_id)
   if (anyNA(idx)) {
-    PiStop("Plot data contain a design_id outside the Figure 4 cell registry.")
+    PiStop("Plot data contain a design_id outside the Figure S2 cell registry.")
   }
   labels <- vapply(idx, function(i) {
     GrFacetLabel(cells[i, , drop = FALSE], NULL)
@@ -568,7 +568,7 @@ GrCaptionLines <- function(plotdata) {
     formatC(ks$d, format = "g", digits = 3)
   )
   lines <- c(
-    "# Figure 4. Joint Gaussian reference for the interaction Pratt estimator",
+    "# Figure S2. Joint Gaussian reference for the interaction Pratt estimator",
     "",
     "Quantiles of the standardized interaction Pratt estimator, plotted",
     "against standard normal quantiles and compared with the population joint",

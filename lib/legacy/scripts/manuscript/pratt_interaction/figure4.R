@@ -1,4 +1,4 @@
-# Figure S3. Quantile comparison with the Gaussian quadratic-plus-linear reference.
+# Figure S2. Quantile comparison with the Gaussian quadratic-plus-linear reference.
 # The source stage simulates three regular nulls. The analysis stage standardizes
 # these replicates and the singular-null replicates from Figure 1.
 
@@ -47,7 +47,7 @@ if (identical(stage, "source")) {
   F3v4AssertPackages()
   args <- F3v4ParseArgs(kept)
   if (identical(args$mode, "plot")) {
-    PiStop("Figure 4 is drawn with --stage analysis --mode plot.")
+    PiStop("Figure S2 is drawn with --stage analysis --mode plot.")
   }
   dev_root <- PiDevelopmentRoot()
   F3v4LoadPackage(dev_root)

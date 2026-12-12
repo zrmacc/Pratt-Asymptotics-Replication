@@ -1,4 +1,4 @@
-# Simulate, summarize, and plot noncentrality parameter differences for Figure S2.
+# Simulate, summarize, and plot paired differences in Wald statistics for Figure 7.
 
 F2_CAMPAIGN <- "figure2_pitman_ncp"
 F2_SCHEMA_VERSION <- "1.0.0"
@@ -7,7 +7,7 @@ F2_ANALYSIS_VERSION <- "2"
 F2_GRID_VERSION <- "2"
 F2_ETA <- 2
 
-#' Analysis paths for Figure S2.
+#' Analysis paths for Figure 7.
 #'
 #' @param dev_root Development directory.
 #' @return Named list of absolute paths.
@@ -58,7 +58,7 @@ F2Paths <- function(dev_root) {
   return(out)
 }
 
-#' Require the Figure 2 packages.
+#' Require the Figure 7 packages.
 #'
 #' @return Invisible NULL.
 F2AssertPackages <- function() {
@@ -76,7 +76,7 @@ F2AssertPackages <- function() {
   return(invisible(NULL))
 }
 
-#' Sample sizes for the Figure S2 simulation.
+#' Sample sizes for the Figure 7 simulation.
 #'
 #' @return Integer vector.
 F2SampleSizes <- function() {
@@ -101,7 +101,7 @@ F2DesignId <- function(c0) {
   return(design_id)
 }
 
-#' Figure 2 cells.
+#' Figure 7 cells.
 #'
 #' @param sample_sizes Integer sample sizes.
 #' @param c0_values Null covariances.
@@ -140,30 +140,30 @@ F2CheckDesign <- function(cells) {
   sigma <- PiPopulationSigma()
   inverse_ab <- solve(sigma)[3, 3]
   if (abs(inverse_ab - 1) > 1e-8) {
-    PiStop("Figure 2 check failed: the AB inverse entry is not 1.")
+    PiStop("Figure 7 check failed: the AB inverse entry is not 1.")
   }
   ncp <- F2_ETA^2 / (1 * inverse_ab)
   if (abs(ncp - 4) > 1e-8) {
-    PiStop("Figure 2 check failed: the theoretical NCP is not 4.")
+    PiStop("Figure 7 check failed: the theoretical NCP is not 4.")
   }
   for (i in seq_len(nrow(cells))) {
     c0_hat <- cells$beta_a[[i]] + cells$beta_b[[i]]
     local <- F2_ETA / sqrt(cells$n[[i]])
     if (abs(c0_hat - cells$c0[[i]]) > 1e-8) {
-      PiStop(paste0("Figure 2 check failed: c0 mismatch for ", cells$design_id[[i]]))
+      PiStop(paste0("Figure 7 check failed: c0 mismatch for ", cells$design_id[[i]]))
     }
     if (abs(cells$beta_ab[[i]] - local) > 1e-8) {
       PiStop(paste0(
-        "Figure 2 check failed: local coefficient mismatch at n=",
+        "Figure 7 check failed: local coefficient mismatch at n=",
         cells$n[[i]]
       ))
     }
   }
-  message("Figure 2 design checks ok: c0, local coefficient 2/sqrt(N), and NCP 4.")
+  message("Figure 7 design checks ok: c0, local coefficient 2/sqrt(N), and NCP 4.")
   return(invisible(NULL))
 }
 
-#' Column names for a Figure 2 replicate.
+#' Column names for a Figure 7 replicate.
 #'
 #' @return Character vector.
 F2ResultColumns <- function() {
@@ -181,7 +181,7 @@ F2ResultColumns <- function() {
   return(columns)
 }
 
-#' Empty Figure 2 result frame.
+#' Empty Figure 7 result frame.
 #'
 #' @param n_rows Number of rows.
 #' @return Data frame.
@@ -222,7 +222,7 @@ F2EmptyFrame <- function(n_rows) {
   return(frame)
 }
 
-#' Fill one Figure 2 row from a paired fit.
+#' Fill one Figure 7 row from a paired fit.
 #'
 #' @param frame Result frame.
 #' @param row_index Row index.
@@ -302,7 +302,7 @@ F2RunConfig <- function(args, paths, smoke) {
   return(config)
 }
 
-#' Whether a Figure 2 shard has every owned replicate.
+#' Whether a Figure 7 shard has every owned replicate.
 #'
 #' @param records Batch records.
 #' @param cells Cell data frame.
@@ -327,7 +327,7 @@ F2ShardComplete <- function(
   return(TRUE)
 }
 
-#' Write one Figure 2 batch and refresh the checkpoint.
+#' Write one Figure 7 batch and refresh the checkpoint.
 #'
 #' @param frame Result frame.
 #' @param cell One-row cell.
@@ -473,7 +473,7 @@ F2PersistBatch <- function(
   return(records)
 }
 
-#' Simulate one Figure 2 shard.
+#' Simulate one Figure 7 shard.
 #'
 #' @param args Parsed arguments.
 #' @param paths Path list.
@@ -609,7 +609,7 @@ F2RunShard <- function(args, paths, smoke) {
   return(invisible(NULL))
 }
 
-#' Status for the 21-cell Figure 2 grid.
+#' Status for the 30-cell Figure 7 grid.
 #'
 #' @param args Parsed arguments.
 #' @param paths Path list.
@@ -717,7 +717,7 @@ F2ReportStatus <- function(args, paths) {
   return(length(problems) > 0L)
 }
 
-#' Monte Carlo summaries for one Figure 2 cell.
+#' Monte Carlo summaries for one Figure 7 cell.
 #'
 #' @param cell_frame Rows for one cell.
 #' @return One-row data frame.
@@ -731,7 +731,7 @@ F2SummarizeCell <- function(cell_frame) {
   w_diff <- cell_frame$w_diff[keep]
   n_ok <- length(w_diff)
   if (n_ok < 2L) {
-    PiStop("Fewer than two finite paired differences in a Figure 2 cell.")
+    PiStop("Fewer than two finite paired differences in a Figure 7 cell.")
   }
   se_pratt <- stats::sd(w_kappa) / sqrt(n_ok)
   se_ols <- stats::sd(w_beta) / sqrt(n_ok)
@@ -757,7 +757,7 @@ F2SummarizeCell <- function(cell_frame) {
   return(summary_row)
 }
 
-#' Load and validate the Figure S2 simulation batches.
+#' Load and validate the Figure 7 simulation batches.
 #'
 #' @param args Parsed arguments.
 #' @param paths Path list.
@@ -840,7 +840,7 @@ F2LoadProduction <- function(args, paths) {
   }
   n_fail <- sum(!frame$finite_ok | !frame$converged)
   if (n_fail > 0L) {
-    PiStop(paste0(n_fail, " Figure 2 replicates were non-finite or did not converge."))
+    PiStop(paste0(n_fail, " Figure 7 replicates were non-finite or did not converge."))
   }
   F2AuditSeeds(frame, args$seed)
   inventory <- lapply(records, function(record) {
@@ -861,7 +861,7 @@ F2LoadProduction <- function(args, paths) {
   return(out)
 }
 
-#' Recompute a sample of Figure 2 seeds.
+#' Recompute a sample of Figure 7 seeds.
 #'
 #' @param frame Merged rows.
 #' @param master_seed Master seed.
@@ -897,7 +897,7 @@ F2AuditSeeds <- function(frame, master_seed) {
   return(invisible(NULL))
 }
 
-#' Merge the Figure S2 simulation batches and summarize the paired differences.
+#' Merge the Figure 7 simulation batches and summarize the paired differences.
 #'
 #' @param args Parsed arguments.
 #' @param paths Path list.
@@ -906,7 +906,7 @@ F2Merge <- function(args, paths) {
   loaded <- F2LoadProduction(args, paths)
   if (nrow(loaded$frame) != 300000L) {
     PiStop(paste0(
-      "Figure 2 merge expected 300000 rows, found ",
+      "Figure 7 merge expected 300000 rows, found ",
       nrow(loaded$frame),
       "."
     ))
@@ -917,11 +917,11 @@ F2Merge <- function(args, paths) {
   if (file.exists(completion_path)) {
     existing <- PiReadJson(completion_path)
     if (identical(as.character(existing$inventory_checksum), checksum)) {
-      message("Existing Figure 2 v2 merge matches the inventory checksum. Leaving it unchanged.")
+      message("Existing Figure 7 v2 merge matches the inventory checksum. Leaving it unchanged.")
       return(invisible(NULL))
     }
     PiStop(paste0(
-      "A completed Figure 2 v2 merge exists with a different checksum. ",
+      "A completed Figure 7 v2 merge exists with a different checksum. ",
       "Write an explicit new version instead of overwriting ",
       final_dir,
       "."
@@ -961,7 +961,7 @@ F2Merge <- function(args, paths) {
   )
   staged <- as.data.frame(arrow::open_dataset(staging, format = "parquet"))
   if (nrow(staged) != nrow(loaded$frame)) {
-    PiStop("Staged Figure 2 dataset row count does not match the merge.")
+    PiStop("Staged Figure 7 dataset row count does not match the merge.")
   }
   PiWriteJsonAtomic(
     list(campaign = F2_CAMPAIGN, files = loaded$inventory),
@@ -1018,12 +1018,12 @@ F2Merge <- function(args, paths) {
       file.path(paths$tables, "figure2_plotdata.rds")
     )
   )
-  message("Figure 2 merge complete. Inventory checksum ", checksum)
+  message("Figure 7 merge complete. Inventory checksum ", checksum)
   message("v1 and v2 both present")
   return(invisible(NULL))
 }
 
-#' Read the Figure S2 plot summaries.
+#' Read the Figure 7 plot summaries.
 #'
 #' @param paths Path list.
 #' @return Plot-data list.
@@ -1034,7 +1034,7 @@ F2ReadPlotData <- function(paths) {
     PiStop("figure2_plotdata.rds is missing. Run --mode merge before --mode plot.")
   }
   if (!file.exists(completion_path)) {
-    PiStop("Figure 2 v2 completion.json is missing.")
+    PiStop("Figure 7 v2 completion.json is missing.")
   }
   plotdata <- readRDS(rds_path)
   completion <- PiReadJson(completion_path)
@@ -1048,7 +1048,7 @@ F2ReadPlotData <- function(paths) {
   return(plotdata)
 }
 
-#' Draw the paired NCP-difference figure.
+#' Plot the mean paired differences in Wald statistics.
 #'
 #' @param paths Path list.
 #' @return Invisible NULL.
@@ -1087,23 +1087,23 @@ F2Plot <- function(paths) {
   panel <- panel + ggplot2::geom_point(position = dodge, size = 1.8)
   panel <- panel + ggplot2::scale_x_continuous(
     breaks = log2(F2SampleSizes()),
-    labels = F2SampleSizes()
+    labels = format(F2SampleSizes(), big.mark = ",", trim = TRUE)
   )
   panel <- panel + ggplot2::scale_color_manual(
     values = c("0.25" = "#0072B2", "0.50" = "#D55E00", "1.00" = "#009E73"),
-    name = "c0"
+    name = expression(c[0])
   )
   panel <- panel + ggplot2::scale_shape_manual(
     values = c("0.25" = 16, "0.50" = 17, "1.00" = 15),
-    name = "c0"
+    name = expression(c[0])
   )
   panel <- panel + ggplot2::scale_linetype_manual(
     values = c("0.25" = "solid", "0.50" = "longdash", "1.00" = "dotted"),
-    name = "c0"
+    name = expression(c[0])
   )
   panel <- panel + ggplot2::labs(
     x = "Sample size",
-    y = "Difference in noncentrality parameters\n(Pratt-Wald minus coefficient-Wald)"
+    y = "Mean difference in Wald statistics\n(Pratt-Wald minus coefficient-Wald)"
   )
   panel <- panel + ggplot2::theme_classic(base_family = "sans", base_size = 8)
   panel <- panel + ggplot2::theme(
@@ -1136,7 +1136,7 @@ F2Plot <- function(paths) {
   F2WriteCaption(caption_path)
   n_rows <- nrow(diff)
   if (n_rows != 30L) {
-    PiStop(paste0("Figure 2 plot data must have 30 cells, found ", n_rows, "."))
+    PiStop(paste0("Figure 7 plot data must have 30 cells, found ", n_rows, "."))
   }
   PiAppendProgress(
     paths$log,
@@ -1155,14 +1155,14 @@ F2Plot <- function(paths) {
   return(invisible(NULL))
 }
 
-#' Markdown inventory of Figure 2 source batches.
+#' Markdown inventory of Figure 7 source batches.
 #'
 #' @param inventory Inventory list.
 #' @param checksum Inventory checksum.
 #' @return Character vector of lines.
 F2BatchMarkdown <- function(inventory, checksum) {
   lines <- c(
-    "# Figure 2 batches",
+    "# Figure 7 batches",
     "",
     paste0("Inventory checksum: `", checksum, "`"),
     "",
@@ -1185,7 +1185,7 @@ F2BatchMarkdown <- function(inventory, checksum) {
   return(lines)
 }
 
-#' Write the caption for the Figure S2 sample-size grid.
+#' Write the caption for the Figure 7 sample-size grid.
 #'
 #' @param path Caption path.
 #' @return Invisible NULL.
@@ -1200,23 +1200,21 @@ F2WriteCaption <- function(path) {
   return(invisible(NULL))
 }
 
-#' Caption for Figure S2.
+#' Caption for Figure 7.
 #'
 #' @return Character vector.
 F2CaptionLines <- function() {
   lines <- c(
-    "# Figure S2",
+    "# Figure 7",
     "",
-    "Paired difference between the empirical noncentrality parameters of the",
+    "Mean paired difference between the",
     "Pratt-Wald and coefficient-Wald statistics, in that order.",
     "The interaction coefficient is the local alternative",
     "2/sqrt(N). The three series use null covariances 0.25, 0.50, and 1.00,",
     "with equal main-effect coefficients. Sample sizes are 100, 200, 400,",
     "800, 1600, 3200, 6400, 12800, 25600, and 51200. Each point is the mean",
     "paired difference over 10,000 shared datasets, and the bars are 95",
-    "percent Monte Carlo intervals from those paired differences. The figure",
-    "is meant to show that the two empirical noncentrality parameters",
-    "converge to one another as the sample size increases.",
+    "percent Monte Carlo intervals from those paired differences.",
     ""
   )
   return(lines)

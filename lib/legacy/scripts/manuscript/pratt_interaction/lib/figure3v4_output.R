@@ -1,4 +1,4 @@
-# Summarize the regular-null simulations used in Figure S3.
+# Summarize the regular-null simulations used in Figure S2.
 
 #' Calibration table for every cell, method, and nominal level.
 #'
